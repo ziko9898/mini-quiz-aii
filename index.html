@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 Mini-Quiz sull'IA – Open Day</title>
+    
+    <style>
+        /* CSS per una Grafica Migliore */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #e9f7f9;
+            color: #333;
+        }
+        .quiz-container {
+            max-width: 650px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        h1 {
+            color: #007bff;
+            margin-bottom: 30px;
+        }
+        .question-box {
+            background-color: #f0f8ff;
+            border: 1px solid #cceeff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        .options-container button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .options-container button:hover {
+            background-color: #1e7e34;
+        }
+        #result {
+            margin-top: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #fff3cd;
+            color: #856404;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Mini-Quiz sull'Informatica e l'IA 🤖</h1>
+        <p>Metti alla prova le tue conoscenze sul mondo digitale. Rispondi a 5 domande!</p>
+        
+        <div id="quiz-area">
+            <div class="question-box" id="question"></div>
+            <div class="options-container" id="options"></div>
+        </div>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // Array di oggetti con 5 domande di livello intermedio
+        const questions = [
+            {
+                q: "Domanda 1: Quale sigla rappresenta la memoria a breve termine del computer, veloce ma volatile?",
+                options: ["GPU", "RAM", "HDD"],
+                a: "RAM"
+            },
+            {
+                q: "Domanda 2: L'Intelligenza Artificiale (IA) che simula conversazioni umane si chiama:",
+                options: ["Machine Learning", "Chatbot", "Virtual Reality"],
+                a: "Chatbot"
+            },
+            {
+                q: "Domanda 3: Cos'è il 'Software'?",
+                options: ["I cavi di alimentazione", "I programmi e le istruzioni", "Il monitor e la tastiera"],
+                a: "I programmi e le istruzioni"
+            },
+            {
+                q: "Domanda 4: Un algoritmo è:",
+                options: ["Un virus informatico", "Una sequenza di istruzioni per risolvere un problema", "Un tipo di social network"],
+                a: "Una sequenza di istruzioni per risolvere un problema"
+            },
+            {
+                q: "Domanda 5: Qual è il principale vantaggio di usare il 'Cloud Computing'?",
+                options: ["Richiede un disco rigido enorme", "Permette di accedere ai dati da qualsiasi luogo", "Funziona solo senza Internet"],
+                a: "Permette di accedere ai dati da qualsiasi luogo"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        
+        const questionElement = document.getElementById('question');
+        const optionsElement = document.getElementById('options');
+        const resultElement = document.getElementById('result');
+
+        // Funzione per mostrare la domanda corrente
+        function showQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                const qData = questions[currentQuestionIndex];
+                
+                // Mostra il numero della domanda e il testo
+                questionElement.textContent = `(${currentQuestionIndex + 1}/${questions.length}) - ${qData.q}`;
+                
+                optionsElement.innerHTML = '';
+                
+                qData.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    
+                    // Al click, controlla la risposta
+                    button.onclick = () => checkAnswer(option, qData.a);
+                    
+                    optionsElement.appendChild(button);
+                });
+            } else {
+                showResult();
+            }
+        }
+
+        // Funzione per controllare la risposta e passare alla successiva
+        function checkAnswer(selectedOption, correctAnswer) {
+            // Qui usiamo alert() come richiesto dalle istruzioni originali
+            if (selectedOption === correctAnswer) {
+                score++;
+                alert("✅ CORRETTO! Ottimo!");
+            } else {
+                alert(`❌ ERRATO. La risposta giusta era: ${correctAnswer}.`);
+            }
+            
+            // Passa alla prossima domanda
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        // Funzione per mostrare il risultato finale
+        function showResult() {
+            const total = questions.length;
+            let finalMessage;
+            
+            if (score === total) {
+                finalMessage = "⭐ FANTASTICO! Hai risposto perfettamente a tutte le domande! ⭐";
+            } else if (score >= 3) {
+                finalMessage = `🎉 Ben fatto! Hai risposto correttamente a ${score} domande su ${total}.`;
+            } else {
+                finalMessage = `🤔 Puoi fare meglio! Hai totalizzato ${score} su ${total}. Riprova!`;
+            }
+            
+            // Aggiorna e mostra il box del risultato
+            document.getElementById('quiz-area').style.display = 'none';
+            resultElement.style.display = 'block';
+            resultElement.innerHTML = `Quiz Terminato!<br>Punteggio Finale: **${score} / ${total}**<br><br>${finalMessage}`;
+        }
+
+        // Avvia il quiz all'apertura della pagina
+        showQuestion();
+    </script>
+    </body>
+</html>
